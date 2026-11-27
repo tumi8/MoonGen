@@ -1,4 +1,4 @@
 [submodule "libmoon"]
 	path = libmoon
 	url = https://github.com/tumi8/libmoon
-	branch = v25.11
+	branch = v26.11

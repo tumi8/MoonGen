@@ -153,10 +153,11 @@ function loadSlave(queue, rxDev, size)
 	log:info("ierrors: " .. tostring(rxStats.ierrors))
 	log:info("oerrors: " .. tostring(rxStats.oerrors))
 	log:info("rx_nombuf: " .. tostring(rxStats.rx_nombuf))
-	log:info("q_ipacktes[0]: " .. tostring(rxStats.q_ipackets[0]))
-	log:info("q_ipacktes[1]: " .. tostring(rxStats.q_ipackets[1]))
-	log:info("q_ipacktes[2]: " .. tostring(rxStats.q_ipackets[2]))
-	log:info("q_ipacktes[3]: " .. tostring(rxStats.q_ipackets[3]))
+	-- per-queue counters are xstats since DPDK 26.11, not all drivers provide them
+	for i = 0, 3 do
+		local qStats = rxDev:getQueueStats(i)
+		log:info("q_ipackets[" .. i .. "]: " .. tostring(qStats.ipackets or "n/a"))
+	end
 
 	-- if no xstats are available we will skip them
 	if numxstats > 0 then
